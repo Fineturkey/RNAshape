@@ -1,0 +1,2 @@
+model_checkpoint_path: "htwist"
+all_model_checkpoint_paths: "htwist"

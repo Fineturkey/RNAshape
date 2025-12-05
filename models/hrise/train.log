@@ -1,0 +1,862 @@
+2025-11-29 21:27:00.452983: W tensorflow/stream_executor/platform/default/dso_loader.cc:64] Could not load dynamic library 'cudart64_110.dll'; dlerror: cudart64_110.dll not found
+2025-11-29 21:27:00.453112: I tensorflow/stream_executor/cuda/cudart_stub.cc:29] Ignore above cudart dlerror if you do not have a GPU set up on your machine.
+2025-11-29 21:27:03.641094: W tensorflow/stream_executor/platform/default/dso_loader.cc:64] Could not load dynamic library 'nvcuda.dll'; dlerror: nvcuda.dll not found
+2025-11-29 21:27:03.641215: W tensorflow/stream_executor/cuda/cuda_driver.cc:263] failed call to cuInit: UNKNOWN ERROR (303)
+2025-11-29 21:27:03.646763: I tensorflow/stream_executor/cuda/cuda_diagnostics.cc:169] retrieving CUDA diagnostic information for host: CT29WM3-UL24
+2025-11-29 21:27:03.646909: I tensorflow/stream_executor/cuda/cuda_diagnostics.cc:176] hostname: CT29WM3-UL24
+2025-11-29 21:27:03.647215: I tensorflow/core/platform/cpu_feature_guard.cc:193] This TensorFlow binary is optimized with oneAPI Deep Neural Network Library (oneDNN) to use the following CPU instructions in performance-critical operations:  AVX AVX2
+To enable them in other operations, rebuild TensorFlow with the appropriate compiler flags.
+Training in MONOMODAL mode.
+Model: "model"
+__________________________________________________________________________________________________
+ Layer (type)                   Output Shape         Param #     Connected to                     
+==================================================================================================
+ input_1 (InputLayer)           [(None, 16)]         0           []                               
+                                                                                                  
+ tf.expand_dims (TFOpLambda)    (1, None, 16)        0           ['input_1[0][0]']                
+                                                                                                  
+ conv1d (Conv1D)                (1, None, 64)        1088        ['tf.expand_dims[0][0]']         
+                                                                                                  
+ tf.compat.v1.squeeze (TFOpLamb  (None, 64)          0           ['conv1d[0][0]']                 
+ da)                                                                                              
+                                                                                                  
+ input_2 (InputLayer)           [(None, 2)]          0           []                               
+                                                                                                  
+ input_3 (InputLayer)           [(None, 2)]          0           []                               
+                                                                                                  
+ input_4 (InputLayer)           [(256, 0)]           0           []                               
+                                                                                                  
+ message_passing_conv (messageP  (None, 64)          33472       ['tf.compat.v1.squeeze[0][0]',   
+ assingConv)                                                      'input_2[0][0]',                
+                                                                  'input_3[0][0]',                
+                                                                  'input_4[0][0]',                
+                                                                  'message_passing_conv[0][0]',   
+                                                                  'input_2[0][0]',                
+                                                                  'input_3[0][0]',                
+                                                                  'input_4[0][0]',                
+                                                                  'message_passing_conv[1][0]',   
+                                                                  'input_2[0][0]',                
+                                                                  'input_3[0][0]',                
+                                                                  'input_4[0][0]',                
+                                                                  'message_passing_conv[2][0]',   
+                                                                  'input_2[0][0]',                
+                                                                  'input_3[0][0]',                
+                                                                  'input_4[0][0]',                
+                                                                  'message_passing_conv[3][0]',   
+                                                                  'input_2[0][0]',                
+                                                                  'input_3[0][0]',                
+                                                                  'input_4[0][0]',                
+                                                                  'message_passing_conv[4][0]',   
+                                                                  'input_2[0][0]',                
+                                                                  'input_3[0][0]',                
+                                                                  'input_4[0][0]',                
+                                                                  'message_passing_conv[5][0]',   
+                                                                  'input_2[0][0]',                
+                                                                  'input_3[0][0]',                
+                                                                  'input_4[0][0]',                
+                                                                  'message_passing_conv[6][0]',   
+                                                                  'input_2[0][0]',                
+                                                                  'input_3[0][0]',                
+                                                                  'input_4[0][0]',                
+                                                                  'message_passing_conv[7][0]',   
+                                                                  'input_2[0][0]',                
+                                                                  'input_3[0][0]',                
+                                                                  'input_4[0][0]',                
+                                                                  'message_passing_conv[8][0]',   
+                                                                  'input_2[0][0]',                
+                                                                  'input_3[0][0]',                
+                                                                  'input_4[0][0]']                
+                                                                                                  
+ message_passing_conv_1 (messag  (None, 64)          33472       ['message_passing_conv[9][0]',   
+ ePassingConv)                                                    'input_2[0][0]',                
+                                                                  'input_3[0][0]',                
+                                                                  'input_4[0][0]',                
+                                                                  'message_passing_conv_1[0][0]', 
+                                                                  'input_2[0][0]',                
+                                                                  'input_3[0][0]',                
+                                                                  'input_4[0][0]',                
+                                                                  'message_passing_conv_1[1][0]', 
+                                                                  'input_2[0][0]',                
+                                                                  'input_3[0][0]',                
+                                                                  'input_4[0][0]',                
+                                                                  'message_passing_conv_1[2][0]', 
+                                                                  'input_2[0][0]',                
+                                                                  'input_3[0][0]',                
+                                                                  'input_4[0][0]',                
+                                                                  'message_passing_conv_1[3][0]', 
+                                                                  'input_2[0][0]',                
+                                                                  'input_3[0][0]',                
+                                                                  'input_4[0][0]',                
+                                                                  'message_passing_conv_1[4][0]', 
+                                                                  'input_2[0][0]',                
+                                                                  'input_3[0][0]',                
+                                                                  'input_4[0][0]',                
+                                                                  'message_passing_conv_1[5][0]', 
+                                                                  'input_2[0][0]',                
+                                                                  'input_3[0][0]',                
+                                                                  'input_4[0][0]',                
+                                                                  'message_passing_conv_1[6][0]', 
+                                                                  'input_2[0][0]',                
+                                                                  'input_3[0][0]',                
+                                                                  'input_4[0][0]',                
+                                                                  'message_passing_conv_1[7][0]', 
+                                                                  'input_2[0][0]',                
+                                                                  'input_3[0][0]',                
+                                                                  'input_4[0][0]',                
+                                                                  'message_passing_conv_1[8][0]', 
+                                                                  'input_2[0][0]',                
+                                                                  'input_3[0][0]',                
+                                                                  'input_4[0][0]']                
+                                                                                                  
+ message_passing_conv_2 (messag  (None, 64)          33472       ['message_passing_conv_1[9][0]', 
+ ePassingConv)                                                    'input_2[0][0]',                
+                                                                  'input_3[0][0]',                
+                                                                  'input_4[0][0]',                
+                                                                  'message_passing_conv_2[0][0]', 
+                                                                  'input_2[0][0]',                
+                                                                  'input_3[0][0]',                
+                                                                  'input_4[0][0]',                
+                                                                  'message_passing_conv_2[1][0]', 
+                                                                  'input_2[0][0]',                
+                                                                  'input_3[0][0]',                
+                                                                  'input_4[0][0]',                
+                                                                  'message_passing_conv_2[2][0]', 
+                                                                  'input_2[0][0]',                
+                                                                  'input_3[0][0]',                
+                                                                  'input_4[0][0]',                
+                                                                  'message_passing_conv_2[3][0]', 
+                                                                  'input_2[0][0]',                
+                                                                  'input_3[0][0]',                
+                                                                  'input_4[0][0]',                
+                                                                  'message_passing_conv_2[4][0]', 
+                                                                  'input_2[0][0]',                
+                                                                  'input_3[0][0]',                
+                                                                  'input_4[0][0]',                
+                                                                  'message_passing_conv_2[5][0]', 
+                                                                  'input_2[0][0]',                
+                                                                  'input_3[0][0]',                
+                                                                  'input_4[0][0]',                
+                                                                  'message_passing_conv_2[6][0]', 
+                                                                  'input_2[0][0]',                
+                                                                  'input_3[0][0]',                
+                                                                  'input_4[0][0]',                
+                                                                  'message_passing_conv_2[7][0]', 
+                                                                  'input_2[0][0]',                
+                                                                  'input_3[0][0]',                
+                                                                  'input_4[0][0]',                
+                                                                  'message_passing_conv_2[8][0]', 
+                                                                  'input_2[0][0]',                
+                                                                  'input_3[0][0]',                
+                                                                  'input_4[0][0]']                
+                                                                                                  
+ message_passing_conv_3 (messag  (None, 64)          33472       ['message_passing_conv_2[9][0]', 
+ ePassingConv)                                                    'input_2[0][0]',                
+                                                                  'input_3[0][0]',                
+                                                                  'input_4[0][0]',                
+                                                                  'message_passing_conv_3[0][0]', 
+                                                                  'input_2[0][0]',                
+                                                                  'input_3[0][0]',                
+                                                                  'input_4[0][0]',                
+                                                                  'message_passing_conv_3[1][0]', 
+                                                                  'input_2[0][0]',                
+                                                                  'input_3[0][0]',                
+                                                                  'input_4[0][0]',                
+                                                                  'message_passing_conv_3[2][0]', 
+                                                                  'input_2[0][0]',                
+                                                                  'input_3[0][0]',                
+                                                                  'input_4[0][0]',                
+                                                                  'message_passing_conv_3[3][0]', 
+                                                                  'input_2[0][0]',                
+                                                                  'input_3[0][0]',                
+                                                                  'input_4[0][0]',                
+                                                                  'message_passing_conv_3[4][0]', 
+                                                                  'input_2[0][0]',                
+                                                                  'input_3[0][0]',                
+                                                                  'input_4[0][0]',                
+                                                                  'message_passing_conv_3[5][0]', 
+                                                                  'input_2[0][0]',                
+                                                                  'input_3[0][0]',                
+                                                                  'input_4[0][0]',                
+                                                                  'message_passing_conv_3[6][0]', 
+                                                                  'input_2[0][0]',                
+                                                                  'input_3[0][0]',                
+                                                                  'input_4[0][0]',                
+                                                                  'message_passing_conv_3[7][0]', 
+                                                                  'input_2[0][0]',                
+                                                                  'input_3[0][0]',                
+                                                                  'input_4[0][0]',                
+                                                                  'message_passing_conv_3[8][0]', 
+                                                                  'input_2[0][0]',                
+                                                                  'input_3[0][0]',                
+                                                                  'input_4[0][0]']                
+                                                                                                  
+ avg_features (avgFeatures)     (None,)              0           ['message_passing_conv_3[9][0]'] 
+                                                                                                  
+==================================================================================================
+Total params: 134,976
+Trainable params: 134,464
+Non-trainable params: 512
+__________________________________________________________________________________________________
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_3/Reshape_1:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_3/Reshape:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_3/Cast:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_3/Reshape_3:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_3/Reshape_2:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_3/Cast_1:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_3/Reshape_5:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_3/Reshape_4:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_3/Cast_2:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_3/Reshape_7:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_3/Reshape_6:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_3/Cast_3:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_3/Reshape_9:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_3/Reshape_8:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_3/Cast_4:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_3/Reshape_11:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_3/Reshape_10:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_3/Cast_5:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_3/Reshape_13:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_3/Reshape_12:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_3/Cast_6:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_3/Reshape_15:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_3/Reshape_14:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_3/Cast_7:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_3/Reshape_17:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_3/Reshape_16:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_3/Cast_8:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_3/Reshape_19:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_3/Reshape_18:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_3/Cast_9:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_3/Reshape_21:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_3/Reshape_20:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_3/Cast_10:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_3/Reshape_23:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_3/Reshape_22:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_3/Cast_11:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_3/Reshape_25:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_3/Reshape_24:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_3/Cast_12:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_3/Reshape_27:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_3/Reshape_26:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_3/Cast_13:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_3/Reshape_29:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_3/Reshape_28:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_3/Cast_14:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_3/Reshape_31:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_3/Reshape_30:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_3/Cast_15:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_3/Reshape_33:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_3/Reshape_32:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_3/Cast_16:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_3/Reshape_35:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_3/Reshape_34:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_3/Cast_17:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_3/Reshape_37:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_3/Reshape_36:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_3/Cast_18:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_3/Reshape_39:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_3/Reshape_38:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_3/Cast_19:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_2/Reshape_1:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_2/Reshape:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_2/Cast:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_2/Reshape_3:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_2/Reshape_2:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_2/Cast_1:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_2/Reshape_5:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_2/Reshape_4:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_2/Cast_2:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_2/Reshape_7:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_2/Reshape_6:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_2/Cast_3:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_2/Reshape_9:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_2/Reshape_8:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_2/Cast_4:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_2/Reshape_11:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_2/Reshape_10:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_2/Cast_5:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_2/Reshape_13:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_2/Reshape_12:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_2/Cast_6:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_2/Reshape_15:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_2/Reshape_14:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_2/Cast_7:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_2/Reshape_17:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_2/Reshape_16:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_2/Cast_8:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_2/Reshape_19:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_2/Reshape_18:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_2/Cast_9:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_2/Reshape_21:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_2/Reshape_20:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_2/Cast_10:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_2/Reshape_23:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_2/Reshape_22:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_2/Cast_11:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_2/Reshape_25:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_2/Reshape_24:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_2/Cast_12:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_2/Reshape_27:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_2/Reshape_26:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_2/Cast_13:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_2/Reshape_29:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_2/Reshape_28:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_2/Cast_14:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_2/Reshape_31:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_2/Reshape_30:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_2/Cast_15:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_2/Reshape_33:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_2/Reshape_32:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_2/Cast_16:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_2/Reshape_35:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_2/Reshape_34:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_2/Cast_17:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_2/Reshape_37:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_2/Reshape_36:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_2/Cast_18:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_2/Reshape_39:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_2/Reshape_38:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_2/Cast_19:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_1/Reshape_1:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_1/Reshape:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_1/Cast:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_1/Reshape_3:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_1/Reshape_2:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_1/Cast_1:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_1/Reshape_5:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_1/Reshape_4:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_1/Cast_2:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_1/Reshape_7:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_1/Reshape_6:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_1/Cast_3:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_1/Reshape_9:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_1/Reshape_8:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_1/Cast_4:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_1/Reshape_11:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_1/Reshape_10:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_1/Cast_5:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_1/Reshape_13:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_1/Reshape_12:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_1/Cast_6:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_1/Reshape_15:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_1/Reshape_14:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_1/Cast_7:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_1/Reshape_17:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_1/Reshape_16:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_1/Cast_8:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_1/Reshape_19:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_1/Reshape_18:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_1/Cast_9:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_1/Reshape_21:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_1/Reshape_20:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_1/Cast_10:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_1/Reshape_23:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_1/Reshape_22:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_1/Cast_11:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_1/Reshape_25:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_1/Reshape_24:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_1/Cast_12:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_1/Reshape_27:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_1/Reshape_26:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_1/Cast_13:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_1/Reshape_29:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_1/Reshape_28:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_1/Cast_14:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_1/Reshape_31:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_1/Reshape_30:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_1/Cast_15:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_1/Reshape_33:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_1/Reshape_32:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_1/Cast_16:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_1/Reshape_35:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_1/Reshape_34:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_1/Cast_17:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_1/Reshape_37:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_1/Reshape_36:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_1/Cast_18:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv_1/Reshape_39:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv_1/Reshape_38:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv_1/Cast_19:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv/Reshape_1:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv/Reshape:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv/Cast:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv/Reshape_3:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv/Reshape_2:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv/Cast_1:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv/Reshape_5:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv/Reshape_4:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv/Cast_2:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv/Reshape_7:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv/Reshape_6:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv/Cast_3:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv/Reshape_9:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv/Reshape_8:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv/Cast_4:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv/Reshape_11:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv/Reshape_10:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv/Cast_5:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv/Reshape_13:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv/Reshape_12:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv/Cast_6:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv/Reshape_15:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv/Reshape_14:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv/Cast_7:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv/Reshape_17:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv/Reshape_16:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv/Cast_8:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv/Reshape_19:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv/Reshape_18:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv/Cast_9:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv/Reshape_21:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv/Reshape_20:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv/Cast_10:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv/Reshape_23:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv/Reshape_22:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv/Cast_11:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv/Reshape_25:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv/Reshape_24:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv/Cast_12:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv/Reshape_27:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv/Reshape_26:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv/Cast_13:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv/Reshape_29:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv/Reshape_28:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv/Cast_14:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv/Reshape_31:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv/Reshape_30:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv/Cast_15:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv/Reshape_33:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv/Reshape_32:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv/Cast_16:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv/Reshape_35:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv/Reshape_34:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv/Cast_17:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv/Reshape_37:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv/Reshape_36:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv/Cast_18:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+C:\Users\e.gu\AppData\Local\Programs\Python\Python39\lib\site-packages\tensorflow\python\framework\indexed_slices.py:444: UserWarning: Converting sparse IndexedSlices(IndexedSlices(indices=Tensor("gradient_tape/dna_model/message_passing_conv/Reshape_39:0", shape=(None,), dtype=int64), values=Tensor("gradient_tape/dna_model/message_passing_conv/Reshape_38:0", shape=(None, 64), dtype=float32), dense_shape=Tensor("gradient_tape/dna_model/message_passing_conv/Cast_19:0", shape=(2,), dtype=int32))) to a dense Tensor of unknown shape. This may consume a large amount of memory.
+  warnings.warn(
+Epoch 1, Loss: 1.0003299713134766
+    Epoch 1, Val Loss: 0.997776210308075
+Epoch 2, Loss: 0.9985337257385254
+    Epoch 2, Val Loss: 0.9949570298194885
+Epoch 3, Loss: 0.9964437484741211
+    Epoch 3, Val Loss: 0.9916893243789673
+Epoch 4, Loss: 0.9952071905136108
+    Epoch 4, Val Loss: 0.9879758954048157
+Epoch 5, Loss: 0.9922415614128113
+    Epoch 5, Val Loss: 0.9837926030158997
+Epoch 6, Loss: 0.9886161684989929
+    Epoch 6, Val Loss: 0.9791165590286255
+Epoch 7, Loss: 0.9863063097000122
+    Epoch 7, Val Loss: 0.9739679098129272
+Epoch 8, Loss: 0.9834977984428406
+    Epoch 8, Val Loss: 0.9685683846473694
+Epoch 9, Loss: 0.9804967641830444
+    Epoch 9, Val Loss: 0.9627934098243713
+Epoch 10, Loss: 0.9773871302604675
+    Epoch 10, Val Loss: 0.9570304751396179
+Epoch 11, Loss: 0.9745372533798218
+    Epoch 11, Val Loss: 0.9515715837478638
+Epoch 12, Loss: 0.9709112644195557
+    Epoch 12, Val Loss: 0.9463512897491455
+Epoch 13, Loss: 0.9672365784645081
+    Epoch 13, Val Loss: 0.9407932758331299
+Epoch 14, Loss: 0.9641434550285339
+    Epoch 14, Val Loss: 0.9354531168937683
+Epoch 15, Loss: 0.96027672290802
+    Epoch 15, Val Loss: 0.9309792518615723
+Epoch 16, Loss: 0.9565515518188477
+    Epoch 16, Val Loss: 0.9283141493797302
+Epoch 17, Loss: 0.9537180662155151
+    Epoch 17, Val Loss: 0.9299426674842834
+Epoch 18, Loss: 0.9490368962287903
+    Epoch 18, Val Loss: 0.9331034421920776
+Epoch 19, Loss: 0.9448992013931274
+    Epoch 19, Val Loss: 0.9351940155029297
+Epoch 20, Loss: 0.9411084055900574
+    Epoch 20, Val Loss: 0.9365370273590088
+Epoch 21, Loss: 0.9366859197616577
+    Epoch 21, Val Loss: 0.9361875057220459
+Epoch 22, Loss: 0.9334641695022583
+    Epoch 22, Val Loss: 0.9331270456314087
+Epoch 23, Loss: 0.9299769401550293
+    Epoch 23, Val Loss: 0.9257819056510925
+Epoch 24, Loss: 0.9255226850509644
+    Epoch 24, Val Loss: 0.9150820970535278
+Epoch 25, Loss: 0.9217054843902588
+    Epoch 25, Val Loss: 0.9021956324577332
+Epoch 26, Loss: 0.9171087741851807
+    Epoch 26, Val Loss: 0.8880821466445923
+Epoch 27, Loss: 0.9135037064552307
+    Epoch 27, Val Loss: 0.8732431530952454
+Epoch 28, Loss: 0.908698558807373
+    Epoch 28, Val Loss: 0.8595984578132629
+Epoch 29, Loss: 0.9040648341178894
+    Epoch 29, Val Loss: 0.8495193719863892
+Epoch 30, Loss: 0.8988438844680786
+    Epoch 30, Val Loss: 0.8424807786941528
+Epoch 31, Loss: 0.8947179913520813
+    Epoch 31, Val Loss: 0.8389206528663635
+Epoch 32, Loss: 0.8893890380859375
+    Epoch 32, Val Loss: 0.8364973068237305
+Epoch 33, Loss: 0.8843652606010437
+    Epoch 33, Val Loss: 0.8346040844917297
+Epoch 34, Loss: 0.8789152503013611
+    Epoch 34, Val Loss: 0.8326533436775208
+Epoch 35, Loss: 0.8742805123329163
+    Epoch 35, Val Loss: 0.8311372399330139
+Epoch 36, Loss: 0.8691302537918091
+    Epoch 36, Val Loss: 0.8300786018371582
+Epoch 37, Loss: 0.8633289933204651
+    Epoch 37, Val Loss: 0.8293236494064331
+Epoch 38, Loss: 0.857806384563446
+    Epoch 38, Val Loss: 0.8269736170768738
+Epoch 39, Loss: 0.851622462272644
+    Epoch 39, Val Loss: 0.8246513605117798
+Epoch 40, Loss: 0.8462784290313721
+    Epoch 40, Val Loss: 0.8205006718635559
+Epoch 41, Loss: 0.8394100666046143
+    Epoch 41, Val Loss: 0.8174120783805847
+Epoch 42, Loss: 0.8336268067359924
+    Epoch 42, Val Loss: 0.8145874738693237
+Epoch 43, Loss: 0.8267477750778198
+    Epoch 43, Val Loss: 0.8120092153549194
+Epoch 44, Loss: 0.8211416006088257
+    Epoch 44, Val Loss: 0.8082268238067627
+Epoch 45, Loss: 0.8136496543884277
+    Epoch 45, Val Loss: 0.80539870262146
+Epoch 46, Loss: 0.8064560294151306
+    Epoch 46, Val Loss: 0.7995332479476929
+Epoch 47, Loss: 0.7996211647987366
+    Epoch 47, Val Loss: 0.7944013476371765
+Epoch 48, Loss: 0.7913064956665039
+    Epoch 48, Val Loss: 0.7866729497909546
+Epoch 49, Loss: 0.7824379801750183
+    Epoch 49, Val Loss: 0.7800896167755127
+Epoch 50, Loss: 0.7735068202018738
+    Epoch 50, Val Loss: 0.7738973498344421
+Epoch 51, Loss: 0.7650700211524963
+    Epoch 51, Val Loss: 0.7681300044059753
+Epoch 52, Loss: 0.7558506727218628
+    Epoch 52, Val Loss: 0.7604685425758362
+Epoch 53, Loss: 0.7461750507354736
+    Epoch 53, Val Loss: 0.7536083459854126
+Epoch 54, Loss: 0.7364269495010376
+    Epoch 54, Val Loss: 0.7442595362663269
+Epoch 55, Loss: 0.7256909608840942
+    Epoch 55, Val Loss: 0.7350820899009705
+Epoch 56, Loss: 0.7148007750511169
+    Epoch 56, Val Loss: 0.7256891131401062
+Epoch 57, Loss: 0.7038246989250183
+    Epoch 57, Val Loss: 0.7147977948188782
+Epoch 58, Loss: 0.6925286054611206
+    Epoch 58, Val Loss: 0.7033237218856812
+Epoch 59, Loss: 0.6803996562957764
+    Epoch 59, Val Loss: 0.6919522881507874
+Epoch 60, Loss: 0.6682974100112915
+    Epoch 60, Val Loss: 0.6811621189117432
+Epoch 61, Loss: 0.6555628776550293
+    Epoch 61, Val Loss: 0.6698548793792725
+Epoch 62, Loss: 0.6428512334823608
+    Epoch 62, Val Loss: 0.6585623025894165
+Epoch 63, Loss: 0.629439115524292
+    Epoch 63, Val Loss: 0.6444368958473206
+Epoch 64, Loss: 0.6160476207733154
+    Epoch 64, Val Loss: 0.6315030455589294
+Epoch 65, Loss: 0.6021480560302734
+    Epoch 65, Val Loss: 0.6192014813423157
+Epoch 66, Loss: 0.587456226348877
+    Epoch 66, Val Loss: 0.6068888902664185
+Epoch 67, Loss: 0.5725224614143372
+    Epoch 67, Val Loss: 0.5950541496276855
+Epoch 68, Loss: 0.5570919513702393
+    Epoch 68, Val Loss: 0.5823876261711121
+Epoch 69, Loss: 0.5415042638778687
+    Epoch 69, Val Loss: 0.5690480470657349
+Epoch 70, Loss: 0.5260145664215088
+    Epoch 70, Val Loss: 0.5561866164207458
+Epoch 71, Loss: 0.5099512934684753
+    Epoch 71, Val Loss: 0.5426712036132812
+Epoch 72, Loss: 0.49405086040496826
+    Epoch 72, Val Loss: 0.5303260087966919
+Epoch 73, Loss: 0.47766831517219543
+    Epoch 73, Val Loss: 0.5165873169898987
+Epoch 74, Loss: 0.46189212799072266
+    Epoch 74, Val Loss: 0.5022789835929871
+Epoch 75, Loss: 0.44601187109947205
+    Epoch 75, Val Loss: 0.48860740661621094
+Epoch 76, Loss: 0.43008553981781006
+    Epoch 76, Val Loss: 0.4754408895969391
+Epoch 77, Loss: 0.41419729590415955
+    Epoch 77, Val Loss: 0.462215781211853
+Epoch 78, Loss: 0.3985162377357483
+    Epoch 78, Val Loss: 0.4487232267856598
+Epoch 79, Loss: 0.3829289376735687
+    Epoch 79, Val Loss: 0.4357246160507202
+Epoch 80, Loss: 0.3678239583969116
+    Epoch 80, Val Loss: 0.4233296811580658
+Epoch 81, Loss: 0.3527757525444031
+    Epoch 81, Val Loss: 0.41095057129859924
+Epoch 82, Loss: 0.33841705322265625
+    Epoch 82, Val Loss: 0.39857468008995056
+Epoch 83, Loss: 0.32402464747428894
+    Epoch 83, Val Loss: 0.38659587502479553
+Epoch 84, Loss: 0.31013649702072144
+    Epoch 84, Val Loss: 0.37513265013694763
+Epoch 85, Loss: 0.2967560589313507
+    Epoch 85, Val Loss: 0.36377841234207153
+Epoch 86, Loss: 0.28361058235168457
+    Epoch 86, Val Loss: 0.35260167717933655
+Epoch 87, Loss: 0.2710457146167755
+    Epoch 87, Val Loss: 0.3416927456855774
+Epoch 88, Loss: 0.2587680518627167
+    Epoch 88, Val Loss: 0.33112743496894836
+Epoch 89, Loss: 0.2471688687801361
+    Epoch 89, Val Loss: 0.32109615206718445
+Epoch 90, Loss: 0.23590213060379028
+    Epoch 90, Val Loss: 0.3107914328575134
+Epoch 91, Loss: 0.22514115273952484
+    Epoch 91, Val Loss: 0.3005329370498657
+Epoch 92, Loss: 0.21473461389541626
+    Epoch 92, Val Loss: 0.2907498776912689
+Epoch 93, Loss: 0.20482274889945984
+    Epoch 93, Val Loss: 0.28148555755615234
+Epoch 94, Loss: 0.19532793760299683
+    Epoch 94, Val Loss: 0.2727836072444916
+Epoch 95, Loss: 0.18613746762275696
+    Epoch 95, Val Loss: 0.26417210698127747
+Epoch 96, Loss: 0.17726288735866547
+    Epoch 96, Val Loss: 0.25565269589424133
+Epoch 97, Loss: 0.16888372600078583
+    Epoch 97, Val Loss: 0.24761343002319336
+Epoch 98, Loss: 0.16070204973220825
+    Epoch 98, Val Loss: 0.23982477188110352
+Epoch 99, Loss: 0.15302367508411407
+    Epoch 99, Val Loss: 0.23262058198451996
+Epoch 100, Loss: 0.1455211043357849
+    Epoch 100, Val Loss: 0.2258675992488861
+Saving weights.
+Epoch 101, Loss: 0.13856974244117737
+    Epoch 101, Val Loss: 0.21929007768630981
+Epoch 102, Loss: 0.1318202018737793
+    Epoch 102, Val Loss: 0.21300020813941956
+Epoch 103, Loss: 0.12543678283691406
+    Epoch 103, Val Loss: 0.20698681473731995
+Epoch 104, Loss: 0.11942017078399658
+    Epoch 104, Val Loss: 0.2013748288154602
+Epoch 105, Loss: 0.11355637013912201
+    Epoch 105, Val Loss: 0.19593696296215057
+Epoch 106, Loss: 0.10805781930685043
+    Epoch 106, Val Loss: 0.19056935608386993
+Epoch 107, Loss: 0.10277710109949112
+    Epoch 107, Val Loss: 0.18525415658950806
+Epoch 108, Loss: 0.09783846139907837
+    Epoch 108, Val Loss: 0.18019162118434906
+Epoch 109, Loss: 0.09313978254795074
+    Epoch 109, Val Loss: 0.1754162311553955
+Epoch 110, Loss: 0.08860483020544052
+    Epoch 110, Val Loss: 0.17089247703552246
+Epoch 111, Loss: 0.0844184011220932
+    Epoch 111, Val Loss: 0.16652700304985046
+Epoch 112, Loss: 0.08037199079990387
+    Epoch 112, Val Loss: 0.16224558651447296
+Epoch 113, Loss: 0.07659720629453659
+    Epoch 113, Val Loss: 0.15809005498886108
+Epoch 114, Loss: 0.07300855219364166
+    Epoch 114, Val Loss: 0.15405847132205963
+Epoch 115, Loss: 0.06962908804416656
+    Epoch 115, Val Loss: 0.1501334011554718
+Epoch 116, Loss: 0.06647470593452454
+    Epoch 116, Val Loss: 0.1463758647441864
+Epoch 117, Loss: 0.06347750872373581
+    Epoch 117, Val Loss: 0.1427588015794754
+Epoch 118, Loss: 0.06065167486667633
+    Epoch 118, Val Loss: 0.13929960131645203
+Epoch 119, Loss: 0.057976894080638885
+    Epoch 119, Val Loss: 0.13603974878787994
+Epoch 120, Loss: 0.0554329976439476
+    Epoch 120, Val Loss: 0.13295811414718628
+Epoch 121, Loss: 0.0530390664935112
+    Epoch 121, Val Loss: 0.13000111281871796
+Epoch 122, Loss: 0.050777971744537354
+    Epoch 122, Val Loss: 0.12714767456054688
+Epoch 123, Loss: 0.0486653707921505
+    Epoch 123, Val Loss: 0.12442883849143982
+Epoch 124, Loss: 0.04666125029325485
+    Epoch 124, Val Loss: 0.12175936251878738
+Epoch 125, Loss: 0.04475868120789528
+    Epoch 125, Val Loss: 0.11919134110212326
+Epoch 126, Loss: 0.04295359551906586
+    Epoch 126, Val Loss: 0.11674722284078598
+Epoch 127, Loss: 0.041242565959692
+    Epoch 127, Val Loss: 0.11441320180892944
+Epoch 128, Loss: 0.03968428075313568
+    Epoch 128, Val Loss: 0.11217706650495529
+Epoch 129, Loss: 0.03818051517009735
+    Epoch 129, Val Loss: 0.1100524365901947
+Epoch 130, Loss: 0.03674449026584625
+    Epoch 130, Val Loss: 0.10804156959056854
+Epoch 131, Loss: 0.03538200631737709
+    Epoch 131, Val Loss: 0.10615112632513046
+Epoch 132, Loss: 0.03409982845187187
+    Epoch 132, Val Loss: 0.10435400903224945
+Epoch 133, Loss: 0.032855428755283356
+    Epoch 133, Val Loss: 0.10263940691947937
+Epoch 134, Loss: 0.03173737972974777
+    Epoch 134, Val Loss: 0.10098717361688614
+Epoch 135, Loss: 0.030638623982667923
+    Epoch 135, Val Loss: 0.0993896946310997
+Epoch 136, Loss: 0.029628191143274307
+    Epoch 136, Val Loss: 0.09784577041864395
+Epoch 137, Loss: 0.02864617109298706
+    Epoch 137, Val Loss: 0.09634751081466675
+Epoch 138, Loss: 0.027714312076568604
+    Epoch 138, Val Loss: 0.09491267055273056
+Epoch 139, Loss: 0.026807695627212524
+    Epoch 139, Val Loss: 0.09355420619249344
+Epoch 140, Loss: 0.025971319526433945
+    Epoch 140, Val Loss: 0.09225054085254669
+Epoch 141, Loss: 0.025164667516946793
+    Epoch 141, Val Loss: 0.09100259095430374
+Epoch 142, Loss: 0.02440028451383114
+    Epoch 142, Val Loss: 0.08978957682847977
+Epoch 143, Loss: 0.023681089282035828
+    Epoch 143, Val Loss: 0.08861666917800903
+Epoch 144, Loss: 0.02297399565577507
+    Epoch 144, Val Loss: 0.08748085051774979
+Epoch 145, Loss: 0.02231706492602825
+    Epoch 145, Val Loss: 0.0863901898264885
+Epoch 146, Loss: 0.021678538993000984
+    Epoch 146, Val Loss: 0.08534388989210129
+Epoch 147, Loss: 0.021082784980535507
+    Epoch 147, Val Loss: 0.08433477580547333
+Epoch 148, Loss: 0.020494665950536728
+    Epoch 148, Val Loss: 0.08335845917463303
+Epoch 149, Loss: 0.01996239647269249
+    Epoch 149, Val Loss: 0.08241329342126846
+Epoch 150, Loss: 0.019410166889429092
+    Epoch 150, Val Loss: 0.08149789273738861
+Epoch 151, Loss: 0.018907206133008003
+    Epoch 151, Val Loss: 0.0806078314781189
+Epoch 152, Loss: 0.018425628542900085
+    Epoch 152, Val Loss: 0.07974034547805786
+Epoch 153, Loss: 0.017979545518755913
+    Epoch 153, Val Loss: 0.07889239490032196
+Epoch 154, Loss: 0.017527973279356956
+    Epoch 154, Val Loss: 0.07806984335184097
+Epoch 155, Loss: 0.01710369810461998
+    Epoch 155, Val Loss: 0.07727024704217911
+Epoch 156, Loss: 0.01668752357363701
+    Epoch 156, Val Loss: 0.07649809122085571
+Epoch 157, Loss: 0.016292769461870193
+    Epoch 157, Val Loss: 0.07574247568845749
+Epoch 158, Loss: 0.01592794619500637
+    Epoch 158, Val Loss: 0.07500021159648895
+Epoch 159, Loss: 0.015537944622337818
+    Epoch 159, Val Loss: 0.07427462190389633
+Epoch 160, Loss: 0.01519679557532072
+    Epoch 160, Val Loss: 0.0735725611448288
+Epoch 161, Loss: 0.014866250567138195
+    Epoch 161, Val Loss: 0.07289278507232666
+Epoch 162, Loss: 0.014551378786563873
+    Epoch 162, Val Loss: 0.07223188132047653
+Epoch 163, Loss: 0.014229427091777325
+    Epoch 163, Val Loss: 0.07158873230218887
+Epoch 164, Loss: 0.013937138952314854
+    Epoch 164, Val Loss: 0.0709584653377533
+Epoch 165, Loss: 0.013645635917782784
+    Epoch 165, Val Loss: 0.07034724950790405
+Epoch 166, Loss: 0.013370946981012821
+    Epoch 166, Val Loss: 0.06974165886640549
+Epoch 167, Loss: 0.013088769279420376
+    Epoch 167, Val Loss: 0.06914567202329636
+Epoch 168, Loss: 0.012836634181439877
+    Epoch 168, Val Loss: 0.06855824589729309
+Epoch 169, Loss: 0.012584194540977478
+    Epoch 169, Val Loss: 0.06797846406698227
+Epoch 170, Loss: 0.012337523512542248
+    Epoch 170, Val Loss: 0.06740789115428925
+Epoch 171, Loss: 0.012108054012060165
+    Epoch 171, Val Loss: 0.0668487548828125
+Epoch 172, Loss: 0.011864965781569481
+    Epoch 172, Val Loss: 0.066303551197052
+Epoch 173, Loss: 0.011649612337350845
+    Epoch 173, Val Loss: 0.06576920300722122
+Epoch 174, Loss: 0.011438114568591118
+    Epoch 174, Val Loss: 0.0652465745806694
+Epoch 175, Loss: 0.011232323944568634
+    Epoch 175, Val Loss: 0.0647330954670906
+Epoch 176, Loss: 0.011026691645383835
+    Epoch 176, Val Loss: 0.0642252117395401
+Epoch 177, Loss: 0.010824502445757389
+    Epoch 177, Val Loss: 0.063722625374794
+Epoch 178, Loss: 0.010654357261955738
+    Epoch 178, Val Loss: 0.06322453171014786
+Epoch 179, Loss: 0.010467484593391418
+    Epoch 179, Val Loss: 0.0627332329750061
+Epoch 180, Loss: 0.010289223864674568
+    Epoch 180, Val Loss: 0.06224697828292847
+Epoch 181, Loss: 0.010117923840880394
+    Epoch 181, Val Loss: 0.06176774948835373
+Epoch 182, Loss: 0.009946715086698532
+    Epoch 182, Val Loss: 0.06129532679915428
+Epoch 183, Loss: 0.009797117672860622
+    Epoch 183, Val Loss: 0.06082986667752266
+Epoch 184, Loss: 0.009634249843657017
+    Epoch 184, Val Loss: 0.06037217751145363
+Epoch 185, Loss: 0.009474585764110088
+    Epoch 185, Val Loss: 0.05992121621966362
+Epoch 186, Loss: 0.009333583526313305
+    Epoch 186, Val Loss: 0.05947666987776756
+Epoch 187, Loss: 0.009181554429233074
+    Epoch 187, Val Loss: 0.059037599712610245
+Epoch 188, Loss: 0.0090336250141263
+    Epoch 188, Val Loss: 0.058602284640073776
+Epoch 189, Loss: 0.008903383277356625
+    Epoch 189, Val Loss: 0.05817276984453201
+Epoch 190, Loss: 0.008774945512413979
+    Epoch 190, Val Loss: 0.05775051936507225
+Epoch 191, Loss: 0.008643263950943947
+    Epoch 191, Val Loss: 0.05733497068285942
+Epoch 192, Loss: 0.008512081578373909
+    Epoch 192, Val Loss: 0.056925900280475616
+Epoch 193, Loss: 0.008391856215894222
+    Epoch 193, Val Loss: 0.05652351304888725
+Epoch 194, Loss: 0.008263589814305305
+    Epoch 194, Val Loss: 0.05612697824835777
+Epoch 195, Loss: 0.00814355444163084
+    Epoch 195, Val Loss: 0.055735815316438675
+Epoch 196, Loss: 0.008038990199565887
+    Epoch 196, Val Loss: 0.055350810289382935
+Epoch 197, Loss: 0.007930323481559753
+    Epoch 197, Val Loss: 0.054970357567071915
+Epoch 198, Loss: 0.007811924442648888
+    Epoch 198, Val Loss: 0.054595883935689926
+Epoch 199, Loss: 0.00770444143563509
+    Epoch 199, Val Loss: 0.05422687157988548
+Epoch 200, Loss: 0.007600568700581789
+    Epoch 200, Val Loss: 0.05386316776275635
+Saving weights.
+Epoch 201, Loss: 0.007492197211831808
+    Epoch 201, Val Loss: 0.05350511893630028
+Epoch 202, Loss: 0.00739941606298089
+    Epoch 202, Val Loss: 0.053151629865169525
+Epoch 203, Loss: 0.007296671625226736
+    Epoch 203, Val Loss: 0.05280270427465439
+Epoch 204, Loss: 0.007211155258119106
+    Epoch 204, Val Loss: 0.052457936108112335
+Epoch 205, Loss: 0.007111378479748964
+    Epoch 205, Val Loss: 0.05211639404296875
+Epoch 206, Loss: 0.007031700108200312
+    Epoch 206, Val Loss: 0.051779430359601974
+Epoch 207, Loss: 0.006935362238436937
+    Epoch 207, Val Loss: 0.05144590139389038
+Epoch 208, Loss: 0.006848948076367378
+    Epoch 208, Val Loss: 0.05111612379550934
+Epoch 209, Loss: 0.006767332088202238
+    Epoch 209, Val Loss: 0.05079003795981407
+Epoch 210, Loss: 0.0066796052269637585
+    Epoch 210, Val Loss: 0.05046841874718666
+Epoch 211, Loss: 0.006595323793590069
+    Epoch 211, Val Loss: 0.05015115067362785
+Epoch 212, Loss: 0.006523940712213516
+    Epoch 212, Val Loss: 0.04983760789036751
+Epoch 213, Loss: 0.006444117520004511
+    Epoch 213, Val Loss: 0.049527667462825775
+Epoch 214, Loss: 0.00637065852060914
+    Epoch 214, Val Loss: 0.049221884459257126
+Epoch 215, Loss: 0.0062948293052613735
+    Epoch 215, Val Loss: 0.04892037808895111
+Epoch 216, Loss: 0.006222933065146208
+    Epoch 216, Val Loss: 0.04862220957875252
+Epoch 217, Loss: 0.0061469669453799725
+    Epoch 217, Val Loss: 0.04832704737782478
+Epoch 218, Loss: 0.006079047918319702
+    Epoch 218, Val Loss: 0.048035431653261185
+Epoch 219, Loss: 0.0060011716559529305
+    Epoch 219, Val Loss: 0.04774654656648636
+Epoch 220, Loss: 0.005933304317295551
+    Epoch 220, Val Loss: 0.04746066778898239
+Epoch 221, Loss: 0.005875067785382271
+    Epoch 221, Val Loss: 0.04717722162604332
+Epoch 222, Loss: 0.005805699620395899
+    Epoch 222, Val Loss: 0.04689638316631317
+Epoch 223, Loss: 0.005737480241805315
+    Epoch 223, Val Loss: 0.04661841318011284
+Epoch 224, Loss: 0.005679694935679436
+    Epoch 224, Val Loss: 0.04634365811944008
+Epoch 225, Loss: 0.005618533585220575
+    Epoch 225, Val Loss: 0.046071600168943405
+Epoch 226, Loss: 0.0055620018392801285
+    Epoch 226, Val Loss: 0.04580196365714073
+Epoch 227, Loss: 0.005496996454894543
+    Epoch 227, Val Loss: 0.04553518816828728
+Epoch 228, Loss: 0.005440845154225826
+    Epoch 228, Val Loss: 0.04527103900909424
+Epoch 229, Loss: 0.005378338973969221
+    Epoch 229, Val Loss: 0.04501016065478325
+Epoch 230, Loss: 0.00533234141767025
+    Epoch 230, Val Loss: 0.04475275054574013
+Epoch 231, Loss: 0.005272821057587862
+    Epoch 231, Val Loss: 0.044498324394226074
+Epoch 232, Loss: 0.005223742686212063
+    Epoch 232, Val Loss: 0.044246695935726166
+Epoch 233, Loss: 0.005161225330084562
+    Epoch 233, Val Loss: 0.0439978651702404
+Epoch 234, Loss: 0.005111286882311106
+    Epoch 234, Val Loss: 0.0437513068318367
+Epoch 235, Loss: 0.005064535886049271
+    Epoch 235, Val Loss: 0.04350655525922775
+Epoch 236, Loss: 0.005013798363506794
+    Epoch 236, Val Loss: 0.043263453990221024
+Epoch 237, Loss: 0.004964063409715891
+    Epoch 237, Val Loss: 0.043022796511650085
+Epoch 238, Loss: 0.004920103587210178
+    Epoch 238, Val Loss: 0.042784348130226135
+Epoch 239, Loss: 0.00487012043595314
+    Epoch 239, Val Loss: 0.042548950761556625
+Epoch 240, Loss: 0.004823021590709686
+    Epoch 240, Val Loss: 0.042315397411584854
+Epoch 241, Loss: 0.004770643077790737
+    Epoch 241, Val Loss: 0.0420839786529541
+Epoch 242, Loss: 0.0047309864312410355
+    Epoch 242, Val Loss: 0.0418558306992054
+Epoch 243, Loss: 0.004686862230300903
+    Epoch 243, Val Loss: 0.04162999242544174
+Epoch 244, Loss: 0.004634969402104616
+    Epoch 244, Val Loss: 0.04140622168779373
+Epoch 245, Loss: 0.004598491359502077
+    Epoch 245, Val Loss: 0.04118470475077629
+Epoch 246, Loss: 0.004557965788990259
+    Epoch 246, Val Loss: 0.040965452790260315
+Epoch 247, Loss: 0.004516356159001589
+    Epoch 247, Val Loss: 0.04074826464056969
+Epoch 248, Loss: 0.004473777953535318
+    Epoch 248, Val Loss: 0.04053371399641037
+Epoch 249, Loss: 0.004428681917488575
+    Epoch 249, Val Loss: 0.04032145440578461
+Epoch 250, Loss: 0.004391973372548819
+    Epoch 250, Val Loss: 0.040111590176820755
+Saving weights.

@@ -1,0 +1,2 @@
+model_checkpoint_path: "prop"
+all_model_checkpoint_paths: "prop"

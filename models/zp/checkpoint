@@ -1,0 +1,2 @@
+model_checkpoint_path: "zp"
+all_model_checkpoint_paths: "zp"
